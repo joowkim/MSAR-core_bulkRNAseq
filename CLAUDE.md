@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Bulk RNA-seq analysis pipeline for the MSAR core at Cleveland Clinic Foundation. Processes paired-end (or single-end) RNA-seq FASTQ files through QC, alignment, gene counting, and transcript quantification using Nextflow (DSL2) with Singularity containers on a SLURM cluster.
+Bulk RNA-seq analysis pipeline. Processes paired-end (or single-end) RNA-seq FASTQ files through QC, alignment, gene counting, and transcript quantification using Nextflow (DSL2) with Singularity containers on a SLURM cluster.
 
 ## Running the Pipeline
 

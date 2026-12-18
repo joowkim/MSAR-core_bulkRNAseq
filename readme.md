@@ -2,7 +2,28 @@
 The pipeline is inspired by the bulkRNAseq pipeline from the bioinformatics and biostatistics core at Van Andel Institute.
 ## Overview of the workflow
 
-![pipeline diagram](bulkRNAseq-workflow.png)
+```
+Bulk RNA-seq Analysis Workflow
+
+Raw FASTQ files                          input
+└──► fastp                               trimming and filtering
+     │
+     ├──► STAR                           alignment (main pipeline)
+     │    └──► Gene count matrix         STAR quant mode
+     │         └──► edgeR / limma        DEG analysis
+     │              ├──► GSEA            fgsea and clusterProfiler
+     │              └──► IPA             pathway and upstream regulator analysis
+     │
+     ├──► Salmon                         transcript quantification (alternative)
+     │    └──► edgeR / limma             same DEG step as above
+     │
+     └──► QC tools                       quality control
+          ├── FastQC
+          ├── fastq_screen
+          ├── sortMeRNA
+          ├── qualimap
+          └──► MultiQC                  aggregates the QC reports
+```
 
 1. Create a samplesheet file to execute the pipeline. It should be a `csv` file following the format below:
 
