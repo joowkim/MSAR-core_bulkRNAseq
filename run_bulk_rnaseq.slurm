@@ -6,7 +6,7 @@
 #SBATCH --partition=defq
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=2G
-#SBATCH --time=00:00:00
+#SBATCH --time=14-00:00:00
 #SBATCH -o mrnaseq.%A.o
 #SBATCH -e mrnaseq.%A.e
 
