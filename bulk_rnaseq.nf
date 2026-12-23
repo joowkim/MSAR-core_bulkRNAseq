@@ -515,7 +515,7 @@ process feature_count{
     def featureCount = "/cm/shared/apps/subread/2.0.6/bin/featureCounts"
     def gtf = params.gtf.(params.genome)
     """
-    ${featureCount} -p --extraAttributes "gene_biotype" --countReadPairs -C -T ${task.cpus} -t exon -g gene_id -a ${gtf} -s 2 -o ${sample_name}_rev_strand_cnt.txt ${bam}
+    ${featureCount} -p --extraAttributes "gene_type" --countReadPairs -C -T ${task.cpus} -t exon -g gene_id -a ${gtf} -s 2 -o ${sample_name}_rev_strand_cnt.txt ${bam}
     """
 }
 
@@ -571,7 +571,7 @@ workflow {
 
     gene_count_mat(star.out.read_per_gene_out.collect())
     gene_id_to_gene_symbol(gene_count_mat.out.gene_count_mat_out)
-    feature_count(star.out.bam)
+    // feature_count(star.out.bam)
 
     if (params.run_kraken2) {
         kraken2(star.out.unmapped_reads)
